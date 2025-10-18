@@ -1,0 +1,9 @@
+
+@startuml
+start
+:Gerente solicita relatório;
+:Coletar dados de comandas;
+:Gerar relatório em formato PDF;
+:Exibir relatório;
+stop
+@enduml

@@ -1,0 +1,101 @@
+@startuml diagrama_classes
+
+skinparam class {
+    BackgroundColor white
+    ArrowColor black
+    BorderColor black
+}
+
+class Cliente {
+    - id: Long
+    - nome: String
+    - cpf: String
+    - email: String
+    - telefone: String
+    + getId(): Long
+    + getNome(): String
+    + getCpf(): String
+    + getEmail(): String
+    + getTelefone(): String
+    + setNome(nome: String): void
+    + setCpf(cpf: String): void
+    + setEmail(email: String): void
+    + setTelefone(telefone: String): void
+}
+
+class Produto {
+    - id: Long
+    - nome: String
+    - descricao: String
+    - preco: Double
+    - estoque: Integer
+    + getId(): Long
+    + getNome(): String
+    + getDescricao(): String
+    + getPreco(): Double
+    + getEstoque(): Integer
+    + setNome(nome: String): void
+    + setDescricao(descricao: String): void
+    + setPreco(preco: Double): void
+    + setEstoque(estoque: Integer): void
+    + atualizarEstoque(quantidade: Integer): void
+}
+
+class Comanda {
+    - id: Long
+    - cliente: Cliente
+    - dataAbertura: LocalDateTime
+    - dataFechamento: LocalDateTime
+    - valorTotal: Double
+    - pago: Boolean
+    - itens: List<ItemComanda>
+    + getId(): Long
+    + getCliente(): Cliente
+    + getDataAbertura(): LocalDateTime
+    + getDataFechamento(): LocalDateTime
+    + getValorTotal(): Double
+    + isPago(): Boolean
+    + getItens(): List<ItemComanda>
+    + adicionarItem(item: ItemComanda): void
+    + calcularTotal(): void
+    + fecharComanda(): void
+}
+
+class ItemComanda {
+    - id: Long
+    - comanda: Comanda
+    - produto: Produto
+    - quantidade: Integer
+    - precoUnitario: Double
+    - subtotal: Double
+    + getId(): Long
+    + getComanda(): Comanda
+    + getProduto(): Produto
+    + getQuantidade(): Integer
+    + getPrecoUnitario(): Double
+    + getSubtotal(): Double
+    + setQuantidade(quantidade: Integer): void
+    + calcularSubtotal(): void
+}
+
+class RelatorioGeral {
+    + gerarRelatorioVendas(): void
+    + gerarRelatorioClientes(): void
+    + gerarRelatorioProdutos(): void
+    + calcularFaturamentoTotal(): Double
+}
+
+class RelatorioProdutos {
+    + produtosMaisVendidos(): List<Produto>
+    + produtosEmBaixoEstoque(): List<Produto>
+    + calcularValorEstoque(): Double
+}
+
+Comanda "1" *-- "0..*" ItemComanda
+Comanda "0..*" o-- "1" Cliente
+ItemComanda "0..*" o-- "1" Produto
+RelatorioProdutos ..> Produto : uses
+RelatorioGeral ..> Comanda : uses
+RelatorioGeral ..> Cliente : uses
+
+@enduml
